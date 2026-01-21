@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carlos Machuca | Paraguay Latin Congress + El Mundial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #121212;
+            --accent: #E50914;
+            --text: #FFFFFF;
+            --text-secondary: #AAAAAA;
+            --card-bg: #1A1A1A;
+            --border: #333333;
+            --gradient: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            --red-glow: 0 0 20px rgba(229, 9, 20, 0.3);
+            --instagram-orange: #E1306C;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Section */
+        .header {
+            position: relative;
+            min-height: 100vh;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('portadas/1.jpg') center/cover no-repeat;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #e50914);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+        
+        .live-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            box-shadow: var(--red-glow);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(229, 9, 20, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(229, 9, 20, 0); }
+        }
+        
+        .event-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .event-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .photographer-info {
+            margin: 30px 0;
+            padding: 25px;
+            background-color: rgba(26, 26, 26, 0.8);
+            border-radius: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .photographer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .photographer-role {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+        
+        .photographer-bio {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            background: linear-gradient(45deg, #405DE6, #833AB4, #C13584, #E1306C, #FD1D1D);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-link:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Instagram Event Links */
+        .event-instagram-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .event-instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            background: var(--instagram-orange);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .event-instagram-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 48, 108, 0.4);
+        }
+        
+        /* Congress Section */
+        .congress-section {
+            padding: 80px 0;
+            background-color: var(--secondary);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .congress-description {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* Galleries Grid */
+        .galleries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .gallery-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .gallery-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-card:hover .gallery-image {
+            transform: scale(1.05);
+        }
+        
+        .gallery-content {
+            padding: 25px;
+        }
+        
+        .gallery-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .gallery-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .video-links {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .video-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+        
+        .video-link:hover {
+            color: #ff0a16;
+        }
+        
+        .view-gallery {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 1px solid var(--border);
+            transition: color 0.3s ease;
+        }
+        
+        .view-gallery:hover {
+            color: #ff0a16;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: var(--primary);
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+        
+        .whatsapp-contact {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-decoration: none;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-contact:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-contact h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .whatsapp-contact p {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .whatsapp-number {
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            display: block;
+        }
+        
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.2rem;
+                letter-spacing: 3px;
+            }
+            
+            .event-title {
+                font-size: 1.8rem;
+            }
+            
+            .photographer-name {
+                font-size: 1.8rem;
+            }
+            
+            .galleries-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                padding: 25px;
+                margin: 0 20px;
+            }
+            
+            .event-instagram-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .event-instagram-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Paraguay Latin Congress + El Mundial by Karen & Ricardo</div>
+            <div class="live-badge">Material Fotos y Videos</div>
+            
+            <h1 class="event-title">16 - 17 ENERO 2026</h1>
+            <p class="event-subtitle">Asunción, Paraguay</p>
+            
+            <div class="photographer-info">
+                <h2 class="photographer-name">Carlos Machuca</h2>
+                <p class="photographer-role">Fotografo / Filmaker</p>
+                <p class="photographer-bio">
+                    Capturing the movement, passion, and prestige of the world-class elite
+                </p>
+                
+                <a href="https://www.instagram.com/carlosmachucafotografia/" target="_blank" class="instagram-link">
+                    <i class="fab fa-instagram"></i> @carlosmachucafotografia
+                </a>
+            </div>
+            
+            <div class="event-instagram-links">
+                <a href="https://www.instagram.com/paraguaylatincongress/" target="_blank" class="event-instagram-link">
+                    <i class="fab fa-instagram"></i> @paraguaylatincongress
+                </a>
+                <a href="https://www.instagram.com/elmundial.oficial/" target="_blank" class="event-instagram-link">
+                    <i class="fab fa-instagram"></i> @elmundial.oficial
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Congress Section -->
+    <section class="congress-section">
+        <div class="container">
+            <h2 class="section-title">GALERÍAS DE FOTOS Y VIDEOS</h2>
+            <p class="section-subtitle">Selecciona una galería para ver el contenido</p>
+            
+            <!-- Galleries Grid -->
+            <div class="galleries-grid" id="galleries-container">
+                <!-- Las galerías se cargarán dinámicamente aquí -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <a href="https://wa.me/5491167137742?text=Hola%20Carlos,%20me%20interesa%20contratar%20tus%20servicios%20de%20fotografía%20y%20video%20profesional" target="_blank" class="whatsapp-contact">
+                <h3>Contrataciones Foto y Video Profesional</h3>
+                <p>Nivel Internacional</p>
+                <p>Carlos Machuca</p>
+                <span class="whatsapp-number">+549 11 6713-7742</span>
+                <p><i class="fab fa-whatsapp"></i> Haz clic para contactar por WhatsApp</p>
+            </a>
+            
+            <p class="copyright">
+                &copy; 2026 Carlos Machuca Fotografía. Todos los derechos reservados.<br>
+                Asunción, Paraguay | Paraguay Latin Congress + El Mundial by Karen & Ricardo
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de las galerías con tus enlaces reales
+        const galleries = [
+            {
+                id: 1,
+                title: "Mundial Paraguay Fotos Competencia",
+                description: "Fotos oficiales de la competencia del Mundial de Salsa y Bachata",
+                image: "portadas/1.jpg",
+                link: "https://photos.app.goo.gl/go6VrNdgsuRGG6XG6",
+                videos: []
+            },
+            {
+                id: 2,
+                title: "Día 1 - Taller 1 Cha Cha Cha",
+                description: "Taller de Cha Cha Cha - Primer día del evento",
+                image: "portadas/2.jpg",
+                link: "https://photos.app.goo.gl/bhgzfrYRs8gepM7C8",
+                videos: [
+                    {title: "Video Resumen de la clase", link: "https://www.instagram.com/p/DTloCw1CPdG/"},
+                    {title: "Demo de la clase", link: "https://www.instagram.com/p/DTlyZrSj-Fg/?img_index=1"}
+                ]
+            },
+            {
+                id: 3,
+                title: "Día 1 - Taller Bachata Sueltos Belinda",
+                description: "Taller de Bachata con Belinda - Sueltos y movimientos",
+                image: "portadas/3.jpg",
+                link: "https://photos.app.goo.gl/txLN2U3f5qtkBy1PA",
+                videos: [
+                    {title: "Video Resumen", link: "https://www.instagram.com/p/DTlzt-7iN8c/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DTlz4e1iNGN/"}
+                ]
+            },
+            {
+                id: 4,
+                title: "Día 1 - Taller de Karen y Ricardo",
+                description: "Taller especial impartido por Karen y Ricardo",
+                image: "portadas/4.jpg",
+                link: "https://photos.app.goo.gl/11ZU7dPnmtEACU3JA",
+                videos: [
+                    {title: "Video Resumen de la clase", link: "https://www.instagram.com/p/DTl1c5ECMZs/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DTl2hYHCIF4/"}
+                ]
+            },
+            {
+                id: 5,
+                title: "Social Viernes 16 - Noche 1",
+                description: "Baile social de la primera noche del evento",
+                image: "portadas/5.jpg",
+                link: "https://photos.app.goo.gl/TBr83UCBaxkcJBkN8",
+                videos: []
+            },
+            {
+                id: 6,
+                title: "Día 2 - Taller 1 - Chachacha Ballroom",
+                description: "Taller de Chachacha estilo Ballroom - Segundo día",
+                image: "portadas/6.jpg",
+                link: "https://photos.app.goo.gl/7NokX2xUdo4peow56",
+                videos: [
+                    {title: "Video Resumen de la clase", link: "https://www.instagram.com/p/DTn2rZUCHVc/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DTn5e_PiFca/"}
+                ]
+            },
+            {
+                id: 7,
+                title: "Día 2 - Taller 2 - Cubano",
+                description: "Taller de Salsa Cubana - Estilo y técnica",
+                image: "portadas/7.jpg",
+                link: "https://photos.app.goo.gl/ZM5FGUBJvLBP3yog6",
+                videos: [
+                    {title: "Video Resumen de la clase", link: "https://www.instagram.com/p/DTn9VSgCBOm/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DTn-GMSiDlH/"}
+                ]
+            },
+            {
+                id: 8,
+                title: "Día 2 - Taller 3 - Shines",
+                description: "Taller de Shines - Pasos y estilo individual",
+                image: "portadas/8.jpg",
+                link: "https://photos.app.goo.gl/JQbC41xUd3cikNss5",
+                videos: [
+                    {title: "Video Resumen de la Clase", link: "https://www.instagram.com/p/DToBrDliP8A/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DToBxf0iK95/"}
+                ]
+            },
+            {
+                id: 9,
+                title: "Día 2 - Taller 4 - Mambo Afro",
+                description: "Taller de Mambo con influencias Afro",
+                image: "portadas/9.jpg",
+                link: "https://photos.app.goo.gl/VwhAY9bZe1GjSR5A7",
+                videos: [
+                    {title: "Video Resumen de la Clase", link: "https://www.instagram.com/p/DToKYp0CBIF/"},
+                    {title: "Demo", link: "https://www.instagram.com/p/DToKfnUiNjS/"}
+                ]
+            },
+            {
+                id: 10,
+                title: "Día 2 - Taller 5 - Bachata Shines - Belinda",
+                description: "Taller de Bachata Shines con Belinda",
+                image: "portadas/10.jpg",
+                link: "https://photos.app.goo.gl/Fx1n2kkbrR723s77A",
+                videos: [
+                    {title: "Video Resumen de la Clase", link: "https://www.instagram.com/p/DToRoc9CGvs/"}
+                ]
+            },
+            {
+                id: 11,
+                title: "Día 2 - Social Sábado 17 - Noche 2",
+                description: "Baile social de la segunda noche del evento",
+                image: "portadas/11.jpg",
+                link: "https://photos.app.goo.gl/HbWGyigLxkiHLLe86",
+                videos: []
+            },
+            {
+                id: 12,
+                title: "Día 1 - Videos Social Viernes Noche 1",
+                description: "Videos del baile social de la primera noche",
+                image: "portadas/12.jpg",
+                link: "https://photos.app.goo.gl/b7EVpJS7bsN3Sf5D8",
+                videos: []
+            },
+            {
+                id: 13,
+                title: "Día 2 - Videos Social Sábado Noche 2 + Shows",
+                description: "Videos del baile social de la segunda noche y shows",
+                image: "portadas/13.jpg",
+                link: "https://photos.app.goo.gl/tbnexWBBvtECVXocA",
+                videos: []
+            },
+            {
+                id: 14,
+                title: "Show Ricardo y Karen",
+                description: "Presentación especial de Ricardo y Karen",
+                image: "portadas/14.jpg",
+                link: "https://www.instagram.com/p/DTv2L2vCPhz/",
+                videos: []
+            },
+            {
+                id: 15,
+                title: "Show Alejandro Cuba",
+                description: "Presentación de Alejandro Cuba",
+                image: "portadas/15.jpg",
+                link: "https://www.instagram.com/p/DTv44HPCA83/",
+                videos: []
+            },
+            {
+                id: 16,
+                title: "Show Belinda Bachata",
+                description: "Presentación de Belinda en Bachata",
+                image: "portadas/16.jpg",
+                link: "https://www.instagram.com/p/DTv8e5ciEka/",
+                videos: []
+            },
+            {
+                id: 17,
+                title: "Show Anabella y Javi",
+                description: "Presentación de Anabella y Javi",
+                image: "portadas/17.jpg",
+                link: "https://www.instagram.com/p/DTv8tAliFhc/",
+                videos: []
+            },
+            {
+                id: 18,
+                title: "Show Manu y Naty",
+                description: "Presentación de Manu y Naty",
+                image: "portadas/18.jpg",
+                link: "https://www.instagram.com/p/DTv-F3-iPW2/",
+                videos: []
+            }
+        ];
+
+        // Función para renderizar las galerías
+        function renderGalleries() {
+            const container = document.getElementById('galleries-container');
+            
+            galleries.forEach(gallery => {
+                const galleryCard = document.createElement('div');
+                galleryCard.className = 'gallery-card';
+                
+                let videosHTML = '';
+                if (gallery.videos && gallery.videos.length > 0) {
+                    videosHTML = '<div class="video-links">';
+                    gallery.videos.forEach(video => {
+                        videosHTML += `
+                            <a href="${video.link}" target="_blank" class="video-link">
+                                <i class="fab fa-instagram"></i>
+                                <span>${video.title}</span>
+                            </a>
+                        `;
+                    });
+                    videosHTML += '</div>';
+                }
+                
+                galleryCard.innerHTML = `
+                    <img src="${gallery.image}" alt="${gallery.title}" class="gallery-image" onerror="this.src='https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    <div class="gallery-content">
+                        <h3 class="gallery-title">${gallery.title}</h3>
+                        <p class="gallery-description">${gallery.description}</p>
+                        ${videosHTML}
+                        <a href="${gallery.link}" target="_blank" class="view-gallery">
+                            <span>Ver</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                
+                container.appendChild(galleryCard);
+            });
+        }
+
+        // Inicializar cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', renderGalleries);
+    </script>
+</body>
+</html>
